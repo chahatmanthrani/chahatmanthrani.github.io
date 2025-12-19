@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chahat Manthrani – Graphic Designer Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    <style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+    --primary:#74bff8;
+    --accent:#3d8eea;
+    --text-dark:#16324f;
+    --text-muted:#2a609d;
+    --card:#ffffff;
+}
+body{
+    font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    background:linear-gradient(180deg,#f7fbff 0%,#d8edff 100%);
+    color:var(--text-dark);
+}
+
+/* HEADER & NAV – unchanged */
+header{
+    padding:64px 20px 40px;
+    text-align:center;
+    background:linear-gradient(135deg,#f3f9ff 0%,#cbe4ff 100%);
+    border-bottom:1px solid #92baec;
+}
+header h1{
+    font-size:2.6rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    margin-bottom:8px;
+}
+header .subtitle{
+    font-size:1.1rem;
+    text-transform:uppercase;
+    letter-spacing:0.18em;
+    color:var(--text-muted);
+}
+header .tagline{
+    margin-top:18px;
+    font-size:1rem;
+    max-width:620px;
+    margin-left:auto;
+    margin-right:auto;
+    color:var(--text-dark);
+}
+nav{
+    position:sticky;
+    top:0;
+    z-index:10;
+    background:#f5fbff;
+    border-bottom:1px solid #92baec;
+}
+nav .nav-inner{
+    max-width:1100px;
+    margin:0 auto;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px;
+    padding:10px 16px;
+}
+nav a{
+    padding:8px 14px;
+    border-radius:999px;
+    text-decoration:none;
+    font-size:0.9rem;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    color:var(--text-dark);
+    border:1px solid transparent;
+    background:#92baec;
+    transition:all 0.2s ease;
+}
+nav a:hover{
+    background:#ffffff;
+    border-color:var(--accent);
+    color:var(--accent);
+}
+
+/* LAYOUT */
+main{
+    max-width:1200px;
+    margin:32px auto 40px;
+    padding:0 24px 40px;
+}
+section{margin-bottom:52px;}
+.section-title{
+    font-size:1.6rem;
+    text-transform:uppercase;
+    letter-spacing:0.18em;
+    color:var(--text-dark);
+    margin-bottom:8px;
+}
+.section-sub{
+    font-size:0.95rem;
+    color:var(--text-muted);
+    margin-bottom:18px;
+}
+
+/* ABOUT */
+.about-card{
+    background:var(--card);
+    border-radius:18px;
+    padding:24px 24px 18px;
+    box-shadow:0 14px 40px rgba(28,87,158,0.08);
+    border:1px solid #92baec;
+}
+.about-grid{
+    display:grid;
+    grid-template-columns:2.1fr 1.4fr;
+    gap:24px;
+}
+.about-card h3{
+    font-size:1.05rem;
+    margin-bottom:8px;
+    text-transform:uppercase;
+    letter-spacing:0.16em;
+}
+.about-card p{
+    font-size:0.96rem;
+    color:var(--text-muted);
+}
+.chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:4px;
+}
+.chip{
+    padding:6px 11px;
+    border-radius:999px;
+    font-size:0.78rem;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    background:#92baec#e6f2ff;
+    color:var(--text-dark);
+}
+
+/* PROJECT GRID & CARDS */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:24px;
+}
+
+/* keep card heights consistent */
+.card{
+    background:var(--card);
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 10px 32px rgba(20,69,130,0.06);
+    border:1px solid #92baec;
+    display:flex;
+    flex-direction:column;
+    min-height:340px;
+}
+
+/* IMAGE WRAPPER FOR PERFECT LAYOUT */
+.card-img-wrapper{
+    position:relative;
+    width:100%;
+    padding-top:70%;       /* 7:10 aspect ratio for all previews */
+    overflow:hidden;
+    background:#dbeeff;
+}
+.card-img-wrapper img{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;      /* crops nicely without distortion */
+}
+
+/* CONTENT */
+.card-body{
+    padding:14px 16px 16px;
+    display:flex;
+    flex-direction:column;
+    flex:1;
+}
+.card-title{
+    font-size:0.98rem;
+    font-weight:600;
+    margin-bottom:6px;
+}
+.card-desc{
+    font-size:0.88rem;
+    color:var(--text-muted);
+    margin-bottom:10px;
+    flex:1;
+}
+.tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+}
+.tag{
+    font-size:0.74rem;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    padding:4px 9px;
+    border-radius:999px;
+    border:1px solid #c8ddff;
+    color:var(--text-dark);
+    background:#f1f7ff;
+}
+
+/* CONTACT & FOOTER – unchanged */
+.contact{
+    text-align:center;
+    padding:26px 20px 18px;
+    background:linear-gradient(135deg,#e5f3ff 0%,#c4ddff 100%);
+    border-radius:20px;
+    border:1px solid #c0dcff;
+    box-shadow:0 12px 36px rgba(16,76,140,0.15);
+}
+.contact h2{
+    font-size:1.4rem;
+    text-transform:uppercase;
+    letter-spacing:0.15em;
+    margin-bottom:10px;
+}
+.contact p{
+    font-size:0.98rem;
+    color:var(--text-dark);
+    margin-bottom:16px;
+}
+.contact a{
+    display:inline-block;
+    padding:9px 16px;
+    border-radius:999px;
+    background:#ffffff;
+    color:var(--accent);
+    border:1px solid #91c4ff;
+    text-decoration:none;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    font-size:0.85rem;
+
+footer{
+    text-align:center;
+    padding:18px 16px 26px;
+    font-size:0.8rem;
+    color:var(--text-muted);
+}
+
+/* MOBILE */
+@media(max-width:720px){
+    header{padding:46px 16px 26px;}
+    header h1{font-size:2rem;}
+    .about-grid{grid-template-columns:1fr;gap:18px;}
+}
+</style>
+</style>
+</head>
+<body>
+<header>
+    <h1>CHAHAT MANTHRANI</h1>
+    <div class="subtitle">Graphic Designer &amp; Visual Storyteller</div>
+    <p class="tagline">
+        Crafting clean, modern and strategic visuals for brands, products and digital experiences.
+    </p>
+</header>
+
+<nav>
+    <div class="nav-inner">
+        <a href="#about">About</a>
+        <a href="#branding">Branding &amp; Logos</a>
+        <a href="#packaging">Packaging</a>
+        <a href="#editorial">Editorial</a>
+        <a href="#photo">Photo Editing</a>
+        <a href="#promo">Social &amp; Promo</a>
+        <a href="#uiux">UI / UX</a>
+        <a href="#stationery">Stationery &amp; Merchandise</a>
+        <a href="#vector">Vector Art</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<main>
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="section-title">About Chahat</div>
+        <div class="section-sub">Graphic designer based in India, specialising in digital-first visual communication.</div>
+        <div class="about-card">
+            <div class="about-grid">
+                <div>
+                    <h3>Designer Profile</h3>
+                    <p>
+                        Chahat Manthrani is a graphic designer who builds bold yet minimal visuals for brands, products and experiences. She enjoys turning rough ideas into clear visuals that feel fresh, functional and easy to understand.
+                    </p>
+                    <p style="margin-top:8px;">
+                        Her work spans branding, packaging, editorial layouts, social media campaigns and UI/UX screens, with a consistent focus on hierarchy, colour balance and typography.
+                    </p>
+                </div>
+                <div>
+                    <h3>Core Skills</h3>
+                    <div class="chips">
+                        <div class="chip">Brand Identity</div>
+                        <div class="chip">Packaging</div>
+                        <div class="chip">Editorial Layout</div>
+                        <div class="chip">Social Media Design</div>
+                        <div class="chip">Photo Editing</div>
+                        <div class="chip">UI / UX</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BRANDING & LOGOS -->
+    <section id="branding">
+        <div class="section-title">Branding &amp; Logos</div>
+        <div class="section-sub">Logo marks and visual identities designed for different sectors.</div>
+        <div class="grid">
+            <div class="card">
+                <img src="Logo.jpg" alt="Logo collection">
+                <div class="card-body">
+                    <div class="card-title">Logo Collection</div>
+                    <div class="card-desc">Assorted wordmarks and icons created for food, pet and café brands.</div>
+                    <div class="tags">
+                        <span class="tag">Logo Design</span>
+                        <span class="tag">Branding</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="amithabh bacchan vector art.jpg" alt="Mascot army vector">
+                <div class="card-body">
+                    <div class="card-title">Mascot Illustration</div>
+                    <div class="card-desc">Stylised mascot artwork combining character design and weapon details.</div>
+                    <div class="tags">
+                        <span class="tag">Mascot</span>
+                        <span class="tag">Illustration</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PACKAGING -->
+    <section id="packaging">
+        <div class="section-title">Packaging Design</div>
+        <div class="section-sub">Shelf‑ready packaging focused on strong typography and flavour cues.</div>
+        <div class="grid">
+            <div class="card">
+                <img src="packaging 1.jpg" alt="Brew Bliss coffee pack">
+                <div class="card-body">
+                    <div class="card-title">Brew Bliss Coffee</div>
+                    <div class="card-desc">Premium coffee packaging with illustrated botanical line art and warm palette.</div>
+                    <div class="tags">
+                        <span class="tag">Coffee</span>
+                        <span class="tag">Packaging</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="packaging 2.jpg" alt="Nuts popcorn pack">
+                <div class="card-body">
+                    <div class="card-title">Nutzz Popcorn</div>
+                    <div class="card-desc">Playful children‑oriented popcorn pack using bold lettering and pink accents.</div>
+                    <div class="tags">
+                        <span class="tag">Snacks</span>
+                        <span class="tag">Packaging</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDITORIAL -->
+    <section id="editorial">
+        <div class="section-title">Editorial &amp; Book Covers</div>
+        <div class="section-sub">Covers that capture the mood of romance and lifestyle narratives.</div>
+        <div class="grid">
+            <div class="card">
+                <img src="book cover.jpg" alt="The Day We Met cover">
+                <div class="card-body">
+                    <div class="card-title">The Day We Met</div>
+                    <div class="card-desc">Silhouette‑based romance cover with minimal typography and soft gradients.</div>
+                    <div class="tags">
+                        <span class="tag">Book Cover</span>
+                        <span class="tag">Romance</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="book cover 2.jpg" alt="The Three Month Rule cover">
+                <div class="card-body">
+                    <div class="card-title">The Three Month Rule</div>
+                    <div class="card-desc">Flat illustration cover using bright colour blocking and bold title type.</div>
+                    <div class="tags">
+                        <span class="tag">Book Cover</span>
+                        <span class="tag">Illustration</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="mazagine cover.jpg" alt="Vogue inspired magazine cover">
+                <div class="card-body">
+                    <div class="card-title">Fashion Magazine Cover</div>
+                    <div class="card-desc">Monochrome fashion visual paired with striking red and white typography.</div>
+                    <div class="tags">
+                        <span class="tag">Magazine</span>
+                        <span class="tag">Editorial</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHOTO EDITING -->
+    <section id="photo">
+        <div class="section-title">Photo Editing &amp; Retouching</div>
+        <div class="section-sub">Colour grading, manipulation and composite imagery for dramatic visuals.</div>
+        <div class="grid">
+            <div class="card">
+                <img src="image coloring.jpg" alt="Colour grading portrait">
+                <div class="card-body">
+                    <div class="card-title">Colour Enhanced Portraits</div>
+                    <div class="card-desc">Side‑by‑side edits showcasing colour and black‑and‑white retouching.</div>
+                    <div class="tags">
+                        <span class="tag">Retouching</span>
+                        <span class="tag">Colour</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="image manipulation.jpg" alt="Image manipulation creative">
+                <div class="card-body">
+                    <div class="card-title">Perspective Manipulation</div>
+                    <div class="card-desc">Conceptual composite blending miniatures with real‑world scenery.</div>
+                    <div class="tags">
+                        <span class="tag">Manipulation</span>
+                        <span class="tag">Composite</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="image shadow and watermark.jpg" alt="Shadow and watermark work">
+                <div class="card-body">
+                    <div class="card-title">Shadow &amp; Product Polish</div>
+                    <div class="card-desc">Clean product presentation with reflections and watermark integration.</div>
+                    <div class="tags">
+                        <span class="tag">Product</span>
+                        <span class="tag">Editing</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOCIAL & PROMOTIONAL -->
+    <section id="promo">
+        <div class="section-title">Social Media &amp; Promotional</div>
+        <div class="section-sub">Campaign creatives designed for feeds, stories, flyers and standees.</div>
+        <div class="grid">
+            <div class="card">
+                <img src="social media post.jpg" alt="Facewash social media post">
+                <div class="card-body">
+                    <div class="card-title">Skincare Social Post</div>
+                    <div class="card-desc">Pink, type‑driven layout highlighting key product benefits and features.</div>
+                    <div class="tags">
+                        <span class="tag">Social</span>
+                        <span class="tag">Beauty</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="social media post 2.jpg" alt="Milk tea bubble post">
+                <div class="card-body">
+                    <div class="card-title">Milk Tea Bubble Ad</div>
+                    <div class="card-desc">Dynamic drink visuals with motion‑inspired splashes and offer badge.</div>
+                    <div class="tags">
+                        <span class="tag">Social</span>
+                        <span class="tag">Food &amp; Beverage</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="flyer.jpg" alt="Real estate flyer">
+                <div class="card-body">
+                    <div class="card-title">Real Estate Flyer</div>
+                    <div class="card-desc">Property highlights flyer balancing image, text blocks and contact info.</div>
+                    <div class="tags">
+                        <span class="tag">Flyer</span>
+                        <span class="tag">Real Estate</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Brochure.jpg" alt="Automobile brochure">
+                <div class="card-body">
+                    <div class="card-title">Automobile Brochure</div>
+                    <div class="card-desc">Diagonal shapes and colour bands for a car dealership promotion.</div>
+                    <div class="tags">
+                        <span class="tag">Brochure</span>
+                        <span class="tag">Automotive</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="standee.jpg" alt="Furniture standee">
+                <div class="card-body">
+                    <div class="card-title">Furniture Standee</div>
+                    <div class="card-desc">Tall format standee with bold hero chair and clean call‑to‑action.</div>
+                    <div class="tags">
+                        <span class="tag">Standee</span>
+                        <span class="tag">Retail</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UI / UX -->
+    <section id="uiux">
+        <div class="section-title">UI / UX Design</div>
+        <div class="section-sub">App screens for real‑estate browsing and booking experiences.</div>
+        <div class="grid">
+            <div class="card">
+                <img src="UI UX 1.jpg" alt="Real estate app onboarding">
+                <div class="card-body">
+                    <div class="card-title">Real Estate App – Intro</div>
+                    <div class="card-desc">Hero screen introducing the app’s promise and visual style.</div>
+                    <div class="tags">
+                        <span class="tag">UI</span>
+                        <span class="tag">Mobile</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="UI UX 2.jpg" alt="Real estate listing screens">
+                <div class="card-body">
+                    <div class="card-title">Listing &amp; Details</div>
+                    <div class="card-desc">Card‑based layout for categories, search and featured houses.</div>
+                    <div class="tags">
+                        <span class="tag">UI</span>
+                        <span class="tag">UX</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="UI UX 3.jpg" alt="Multi screen real estate UI">
+                <div class="card-body">
+                    <div class="card-title">Booking Flow Overview</div>
+                    <div class="card-desc">Four‑screen journey from discovery to final booking action.</div>
+                    <div class="tags">
+                        <span class="tag">Prototype</span>
+                        <span class="tag">Product Design</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATIONERY & MERCH -->
+    <section id="stationery">
+        <div class="section-title">Stationery &amp; Merchandise</div>
+        <div class="section-sub">Printed identity pieces and branded merchandise for everyday use.</div>
+        <div class="grid">
+            <div class="card">
+                <img src="business card both side.jpg" alt="Petopia business card">
+                <div class="card-body">
+                    <div class="card-title">Petopia Business Card</div>
+                    <div class="card-desc">Double‑sided layout combining iconography with clear contact info.</div>
+                    <div class="tags">
+                        <span class="tag">Business Card</span>
+                        <span class="tag">Branding</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="mockups.jpg" alt="Petopia merchandise mockups">
+                <div class="card-body">
+                    <div class="card-title">Petopia Merchandise</div>
+                    <div class="card-desc">Mug, cap and T‑shirt mockups visualising the brand on physical items.</div>
+                    <div class="tags">
+                        <span class="tag">Merchandise</span>
+                        <span class="tag">Mockups</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VECTOR ART -->
+    <section id="vector">
+        <div class="section-title">Vector Illustration</div>
+        <div class="section-sub">Clean, flat‑style portraits created fully in vector.</div>
+        <div class="grid">
+            <div class="card">
+                <img src="amithabh bacchan vector art.jpg" alt="Vector portrait illustration">
+                <div class="card-body">
+                    <div class="card-title">Portrait Vector Art</div>
+                    <div class="card-desc">Stylised portrait simplified into geometric shapes and flat colours.</div>
+                    <div class="tags">
+                        <span class="tag">Vector</span>
+                        <span class="tag">Illustration</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="contact">
+            <h2>Let’s Work Together</h2>
+            <p>For collaborations, freelance projects or UI/UX opportunities, feel free to reach out.</p>
+                        <a href="mailto:chahatmanthrani@gmail.com">📧 Email</a>
+            <a href="https://www.instagram.com/chahat__manthrani?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank">📸 Instagram</a>
+        </div>
+    </section>
+</main>
+
+<footer>
+    © 2025 Chahat Manthrani · Graphic Designer · India
+</footer>
+</body>
+</html>
